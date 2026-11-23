@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1230">
-<meta name="description" content="Capodanno 2027 all'Hotel delle Stelle di Sangineto Lido: Gran Cenone di San Silvestro a 90 euro, soggiorno dal 31 dicembre al 2 gennaio a 310 euro, solo pernottamento a 60 euro a notte.">
+<meta name="description" content="Capodanno 2027 all'Hotel delle Stelle di Sangineto Lido: Gran Cenone di San Silvestro a 90 euro, soggiorno dal 31 dicembre al 2 gennaio a 310 euro, formula solo pernottamento con prezzo su richiesta.">
 <meta property="og:title" content="Capodanno 2027 all'Hotel delle Stelle">
 <meta property="og:description" content="Gran Cenone di San Silvestro, musica dal vivo e DJ set, soggiorno dal 31/12 al 02/01 a Sangineto Lido.">
 <meta property="og:type" content="website">
@@ -617,6 +617,57 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
 .pair p { margin: 0; }
 .pair-title { font-family: var(--font-display); font-size: 18.5px; line-height: 1.25; }
 .pair-sub { font-size: 15.5px; color: var(--muted); }
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: radial-gradient(120% 140% at 100% 0%, var(--gold-tint), transparent 60%), var(--panel);
+}
+.ask p { margin: 0; }
+.ask-label { font-family: var(--font-display); font-size: 24px; line-height: 1.15; color: var(--gold-hi); }
+.ask-text { font-size: 17px; line-height: 1.5; }
+.book-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  color: var(--on-gold);
+  text-decoration: none;
+  box-shadow: 0 10px 24px -10px var(--glow), inset 0 1px 0 var(--spark);
+  transition: transform .18s ease, box-shadow .2s ease;
+}
+.book-link:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px var(--glow), inset 0 1px 0 var(--spark); }
+.book-link:active { transform: translateY(1px) scale(.985); }
+.book-link:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.book-ico { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: rgba(27, 22, 7, .12); }
+.book-ico svg { width: 22px; height: 22px; }
+.book-txt { display: flex; flex-direction: column; gap: 2px; }
+.book-title { font-family: var(--font-display); font-size: 17.5px; line-height: 1.2; }
+.book-sub { font-size: 14px; line-height: 1.3; font-weight: 500; opacity: .85; }
+.book-go svg { display: block; width: 18px; height: 18px; animation: book-arrow 1.4s ease-in-out infinite; }
+/* pulsanti di prenotazione: alone che pulsa, riflesso di luce e freccia che si muove */
+.book-link { position: relative; overflow: hidden; animation: book-pulse 2.8s ease-in-out infinite; }
+.book-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 248, 228, .55) 50%, transparent 65%);
+  transform: translateX(-110%);
+  animation: sheen 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes book-pulse {
+  0%, 100% { box-shadow: 0 10px 24px -10px var(--glow), 0 0 0 0 rgba(216, 183, 101, 0), inset 0 1px 0 var(--spark); }
+  50% { box-shadow: 0 12px 28px -8px var(--glow), 0 0 0 5px rgba(216, 183, 101, .2), inset 0 1px 0 var(--spark); }
+}
+@keyframes book-arrow { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -3px); } }
 
 .addr {
   display: flex;
@@ -761,7 +812,7 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
         </span>
         <span class="opt-txt">
           <span class="opt-title">Notte in hotel</span>
-          <span class="opt-sub">Solo pernottamento · € 60 a notte</span>
+          <span class="opt-sub">Solo pernottamento · prezzo su richiesta</span>
         </span>
         <span class="opt-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
       </button>
@@ -891,12 +942,11 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
     <div class="sheet-body">
       <p class="lead">Dopo il brindisi vi basta salire in camera, senza rimettervi in auto nel cuore della notte.</p>
 
-      <div class="price">
-        <span class="price-label">A persona, a notte</span>
-        <span class="price-val">€ 60</span>
-        <span class="price-note">Formula solo pernottamento</span>
-        <p class="price-fine">Tariffe per persona. Soggiorno gratuito per i bambini fino a 3 anni e riduzione del 50% dai 3 ai 13 anni.</p>
-      </div>
+      <a class="book-link" href="https://booking.passepartout.cloud/booking?oidPortale=4901&amp;lingua=it&amp;utm_source=qrcode&amp;utm_medium=social&amp;utm_campaign=capodanno" target="_blank" rel="noopener">
+          <span class="book-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 9.8h17M8 3v4M16 3v4M8.7 15.2l2.2 2.1 4.6-4.6"/></svg></span>
+          <span class="book-txt"><span class="book-title">Scopri prezzi e disponibilità</span><span class="book-sub">Clicca qui</span></span>
+          <span class="book-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
 
       <h3>Da abbinare</h3>
       <div class="pair">
@@ -936,8 +986,12 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
         <span class="price-label">A persona, intero soggiorno</span>
         <span class="price-val">€ 310</span>
         <span class="price-note">2 notti con Gran Cenone, pranzo e cena del 1° gennaio</span>
-        <p class="price-fine">Tariffe per persona. Soggiorno gratuito per i bambini fino a 3 anni e riduzione del 50% dai 3 ai 13 anni.</p>
       </div>
+      <a class="book-link" href="https://booking.passepartout.cloud/booking?oidPortale=4901&amp;lingua=it&amp;utm_source=qrcode&amp;utm_medium=social&amp;utm_campaign=capodanno" target="_blank" rel="noopener">
+        <span class="book-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 9.8h17M8 3v4M16 3v4M8.7 15.2l2.2 2.1 4.6-4.6"/></svg></span>
+        <span class="book-txt"><span class="book-title">Verifica disponibilità e prenota</span><span class="book-sub">Clicca qui</span></span>
+        <span class="book-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
 
       <h3>Cosa comprende</h3>
       <ul class="stars">
