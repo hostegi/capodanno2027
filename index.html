@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1230">
-<meta name="description" content="Capodanno 2027 all'Hotel delle Stelle di Sangineto Lido: Gran Cenone di San Silvestro, soggiorno dal 31 dicembre al 2 gennaio e formula solo pernottamento.">
-<meta property="og:title" content="Capodanno 2027 all'Hotel delle Stelle">
-<meta property="og:description" content="Gran Cenone di San Silvestro, musica dal vivo e DJ set, soggiorno dal 31/12 al 02/01 a Sangineto Lido.">
+<meta name="description" content="Capodanno 2027 all'Hotel delle Stelle di Sangineto Lido: Gran Cenone di San Silvestro alle 20:15 con musica dal vivo e DJ set, soggiorno dal 31 dicembre al 2 gennaio e formula solo pernottamento.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Hotel delle Stelle">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Capodanno 2027 all'Hotel delle Stelle">
+<meta property="og:description" content="Gran Cenone di San Silvestro alle 20:15 con musica dal vivo e DJ set, soggiorno dal 31/12 al 02/01 a Sangineto Lido.">
+<!-- anteprima nei messaggi: metti l'indirizzo completo dell'immagine caricata accanto a questa pagina -->
+<meta property="og:image" content="anteprima-capodanno-2027.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capodanno 2027">
+<meta name="twitter:card" content="summary_large_image">
 <title>Capodanno 2027 all&#39;Hotel delle Stelle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,6 +287,33 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
 }
 .opt-go svg { width: 18px; height: 18px; }
 .opt:hover .opt-go { transform: translateX(3px); }
+/* frecce dinamiche: scatto in avanti a rotazione, anello che pulsa, più veloci al tocco */
+.opt-go { position: relative; }
+.opt-go svg { position: relative; animation: go-nudge 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .35s + 1.4s); }
+.opt-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-hi);
+  opacity: 0;
+  animation: go-ring 2.6s ease-out infinite;
+  animation-delay: calc(var(--i) * .35s + 1.4s);
+  pointer-events: none;
+}
+.opt:hover .opt-go svg, .opt:focus-visible .opt-go svg { animation-duration: .9s; animation-delay: 0s; }
+.opt:hover .opt-go::after, .opt:focus-visible .opt-go::after { animation-duration: .9s; animation-delay: 0s; }
+@keyframes go-nudge {
+  0%, 55%, 100% { transform: translateX(0); }
+  68% { transform: translateX(5px); }
+  80% { transform: translateX(-1px); }
+  90% { transform: translateX(1px); }
+}
+@keyframes go-ring {
+  0%, 55% { opacity: 0; transform: scale(1); }
+  62% { opacity: .85; }
+  100% { opacity: 0; transform: scale(1.65); }
+}
 
 .foot {
   margin: 0;
@@ -294,6 +330,9 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
 }
 .contact { margin: 0; font-size: 14.5px; }
 .contact a, .inline-link { color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid var(--line); }
+/* area di tocco più ampia, senza cambiare l'aspetto */
+.contact a { position: relative; }
+.contact a::before { content: ""; position: absolute; inset: -12px -6px; }
 .social { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; }
 .social-label { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .social-btn {
@@ -314,6 +353,15 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
 .social-btn svg { width: 14px; height: 14px; color: var(--gold); }
 .social-btn:hover { border-color: var(--gold); color: var(--gold-hi); }
 .social-btn:active { transform: scale(.97); }
+.site-dot { flex: none; width: 42px; padding: 0; justify-content: center; border-radius: 50%; }
+.site-dot svg { width: 19px; height: 19px; }
+@media (max-width: 420px) {
+  .social { gap: 6px 7px; }
+  .social-label { letter-spacing: .1em; }
+  .social-btn { gap: 6px; padding: 0 12px; font-size: 15px; }
+  .site-dot { padding: 0; }
+}
+@media (max-width: 390px) { .social-btn[data-social] svg { display: none; } }
 .social-btn:focus-visible, .contact a:focus-visible, .inline-link:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 .bozza-note { display: none; }
 
@@ -809,6 +857,121 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
 .text-link:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
 .back-chip { align-self: flex-start; }
 
+/* ---------- condividi, nell'angolo ---------- */
+.corner-share {
+  position: fixed;
+  z-index: 15;
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  right: max(10px, calc(env(safe-area-inset-right, 0px) + 10px));
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--gold-hi);
+  box-shadow: 0 6px 16px -8px var(--drop);
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, color .2s ease, transform .15s ease;
+  animation: rise .9s var(--ease) backwards .6s;
+}
+.corner-share svg { width: 18px; height: 18px; margin-top: -1px; }
+.corner-share::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid var(--gold);
+  opacity: 0;
+  animation: share-ring 4.5s ease-out 2.4s infinite;
+  pointer-events: none;
+}
+@keyframes share-ring { 0% { opacity: .8; transform: scale(1); } 28% { opacity: 0; transform: scale(1.3); } 100% { opacity: 0; } }
+.corner-share:hover, .corner-share[aria-expanded="true"] { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: var(--on-gold); }
+.corner-share:active { transform: scale(.92); }
+
+.share-pop {
+  position: fixed;
+  z-index: 16;
+  top: calc(env(safe-area-inset-top, 0px) + 52px);
+  right: max(10px, calc(env(safe-area-inset-right, 0px) + 10px));
+  box-sizing: border-box;
+  width: 206px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel));
+  box-shadow: 0 18px 40px -14px var(--drop);
+  transform-origin: top right;
+  animation: pop-in .25s var(--ease);
+}
+@keyframes pop-in { from { opacity: 0; transform: scale(.92) translateY(-6px); } to { opacity: 1; transform: none; } }
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.share-row svg { width: 20px; height: 20px; flex: none; color: var(--gold); }
+.share-row:hover, .share-row:active { background: var(--gold-tint); }
+
+/* ---------- fondo pagina: onda dorata dell'hotel e tre cerchi ---------- */
+.foot { width: 100%; max-width: 540px; gap: 14px; }
+.foot-wave { display: block; width: 104px; height: auto; }
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+.link-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.li-ring {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, var(--gold-tint), transparent 70%), var(--panel);
+  color: var(--gold-hi);
+  box-shadow: 0 10px 22px -12px var(--drop), inset 0 1px 0 var(--hl);
+  transition: background .25s ease, color .25s ease, transform .2s ease;
+}
+.li-ring svg { width: 22px; height: 22px; }
+.li-emoji { font-size: 25px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.link-item:hover .li-emoji, .link-item:active .li-emoji { transform: scale(1.08); }
+.li-emoji { display: block; transition: transform .2s ease; }
+.li-label { font-family: var(--font-display); font-size: 14.5px; letter-spacing: .03em; }
+.link-item:hover .li-ring, .link-item:active .li-ring { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: var(--on-gold); transform: translateY(-2px); }
+.corner-share:focus-visible, .share-row:focus-visible, .link-item:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; border-radius: 12px; }
+
+/* sui telefoni stretti l'intestazione lascia spazio al pulsante nell'angolo */
+@media (max-width: 430px) {
+  .hero { padding-top: 8px; }
+  .eyebrow::before, .eyebrow::after { display: none; }
+  .eyebrow { letter-spacing: .2em; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -819,6 +982,12 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
   <canvas id="sky" aria-hidden="true"></canvas>
 
   <main class="stage" id="app-main">
+    <button class="corner-share" type="button" id="share-btn" aria-expanded="false" aria-controls="share-menu" aria-label="Condividi la pagina" title="Condividi la pagina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v8.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V11h-1"/></svg></button>
+    <div class="share-pop" id="share-menu" hidden>
+      <a class="share-row" id="share-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg><span>WhatsApp</span></a>
+      <a class="share-row" id="share-fb" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.8 14.2c2.4-.3 4.3 1.3 4.8 4.3"/></svg><span>Facebook</span></a>
+      <button class="share-row" type="button" id="share-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copia link</span></button>
+    </div>
     <header class="hero" id="hero">
       <p class="eyebrow" style="--i:0">Hotel delle Stelle</p>
       <h1 class="title" style="--i:1">
@@ -850,7 +1019,7 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
         </span>
         <span class="opt-txt">
           <span class="opt-title">Gran Cenone di San Silvestro</span>
-          <span class="opt-sub">€ 90 a persona · bevande incluse</span>
+          <span class="opt-sub">Ore 20:15 · € 90, bevande incluse</span>
         </span>
         <span class="opt-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
       </button>
@@ -890,12 +1059,12 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
     </nav>
 
     <footer class="foot">
-      <div class="social">
-        <span class="social-label">Seguici</span>
-        <a class="social-btn" data-social="facebook" href="#">Facebook<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        <a class="social-btn" data-social="instagram" href="#">Instagram<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      </div>
-      <p class="contact"><a data-tel href="#"><span data-tel-text>0982 96091</span></a> · <a data-mail="Capodanno 2027" href="#"><span data-mail-text>info@hoteldellestelle.it</span></a></p>
+      <nav class="links" aria-label="Social e sito dell'hotel">
+        <a class="link-item" data-social="facebook" href="#"><span class="li-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-8.2h2.7l.5-3.2h-3.2V7.7c0-.9.4-1.6 1.7-1.6h1.6V3.3c-.4-.1-1.4-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5v3.2h2.8V21"/></svg></span><span class="li-label">Facebook</span></a>
+        <a class="link-item" data-social="instagram" href="#"><span class="li-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r=".6" fill="currentColor"/></svg></span><span class="li-label">Instagram</span></a>
+        <a class="link-item" href="https://www.hoteldellestelle.it" target="_blank" rel="noopener"><span class="li-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span><span class="li-label">Sito web</span></a>
+      </nav>
+      <p class="contact"><a data-tel href="tel:+39098296091"><span data-tel-text>0982 96091</span></a> · <a data-mail="Capodanno 2027" href="mailto:info@hoteldellestelle.it?subject=Capodanno%202027"><span data-mail-text>info@hoteldellestelle.it</span></a></p>
     </footer>
   </main>
 
@@ -907,7 +1076,7 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
     <header class="sheet-head">
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-14 8 12)"><path d="M5.8 4h4.4l-.5 5.6a1.7 1.7 0 0 1-3.4 0z"/><path d="M8 11.4V19M5.8 19h4.4"/></g><g transform="rotate(14 16 12)"><path d="M13.8 4h4.4l-.5 5.6a1.7 1.7 0 0 1-3.4 0z"/><path d="M16 11.4V19M13.8 19h4.4"/></g><path d="M12 1.5v2M10.6 2.5h2.8"/></svg></span>
       <div>
-        <p class="kicker">Giovedì 31 dicembre</p>
+        <p class="kicker">Giovedì 31 dicembre · ore 20:15</p>
         <h2 id="h-cenone">Gran Cenone di San Silvestro</h2>
       </div>
       <button class="close" type="button" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Chiudi</span></button>
@@ -1016,9 +1185,9 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
       </div>
     </div>
     <footer class="sheet-cta">
-      <a class="btn btn-gold" data-tel href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
+      <a class="btn btn-gold" data-tel href="tel:+39098296091"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
       <a class="btn btn-line" data-wa="Buongiorno, vorrei prenotare il Gran Cenone di San Silvestro del 31 dicembre." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg><span>WhatsApp</span></a>
-      <a class="btn btn-line" data-mail="Prenotazione Gran Cenone di San Silvestro" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email</span></a>
+      <a class="btn btn-line" data-mail="Prenotazione Gran Cenone di San Silvestro" href="mailto:info@hoteldellestelle.it?subject=Prenotazione%20Gran%20Cenone%20di%20San%20Silvestro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email</span></a>
     </footer>
   </section>
 
@@ -1046,7 +1215,7 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
       <div class="pair">
         <div>
           <p class="pair-title">Gran Cenone di San Silvestro</p>
-          <p class="pair-sub">€ 90 a persona, bevande incluse</p>
+          <p class="pair-sub">31 dicembre, ore 20:15 · € 90 a persona</p>
         </div>
         <button class="chip" type="button" data-switch="cenone">
           <span>Vedi il menù</span>
@@ -1055,9 +1224,9 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
       </div>
     </div>
     <footer class="sheet-cta">
-      <a class="btn btn-gold" data-tel href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
+      <a class="btn btn-gold" data-tel href="tel:+39098296091"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
       <a class="btn btn-line" data-wa="Buongiorno, vorrei prenotare la formula solo pernottamento per Capodanno." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg><span>WhatsApp</span></a>
-      <a class="btn btn-line" data-mail="Prenotazione notte in hotel - Capodanno 2027" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email</span></a>
+      <a class="btn btn-line" data-mail="Prenotazione notte in hotel - Capodanno 2027" href="mailto:info@hoteldellestelle.it?subject=Prenotazione%20notte%20in%20hotel%20-%20Capodanno%202027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email</span></a>
     </footer>
   </section>
 
@@ -1099,7 +1268,7 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
             <p class="day-title"><small>Giovedì</small>Arrivo e Gran Cenone</p>
             <ul class="stars">
               <li>Aperitivo di benvenuto nella hall</li>
-              <li>Gran Cenone di San Silvestro · <button class="text-link" type="button" data-switch="cenone">vedi il menù</button></li>
+              <li>Gran Cenone di San Silvestro, ore 20:15 · <button class="text-link" type="button" data-switch="cenone">vedi il menù</button></li>
               <li>Musica dal vivo e DJ set</li>
             </ul>
           </div>
@@ -1131,7 +1300,7 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
         <div class="pair">
           <div>
             <p class="pair-title">Gran Cenone di San Silvestro</p>
-            <p class="pair-sub">31 dicembre · mare o terra</p>
+            <p class="pair-sub">31 dicembre, ore 20:15 · mare o terra</p>
           </div>
           <button class="chip" type="button" data-switch="cenone"><span>Vedi il menù</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
         </div>
@@ -1145,9 +1314,9 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
       </div>
     </div>
     <footer class="sheet-cta">
-      <a class="btn btn-gold" data-tel href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
+      <a class="btn btn-gold" data-tel href="tel:+39098296091"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
       <a class="btn btn-line" data-wa="Buongiorno, vorrei prenotare il soggiorno di Capodanno dal 31 dicembre al 2 gennaio." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg><span>WhatsApp</span></a>
-      <a class="btn btn-line" data-mail="Prenotazione soggiorno di Capodanno 31/12 - 02/01" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email</span></a>
+      <a class="btn btn-line" data-mail="Prenotazione soggiorno di Capodanno 31/12 - 02/01" href="mailto:info@hoteldellestelle.it?subject=Prenotazione%20soggiorno%20di%20Capodanno%2031/12%20-%2002/01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email</span></a>
     </footer>
   </section>
 
@@ -1199,9 +1368,9 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
       <button class="chip back-chip" type="button" data-switch="soggiorno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Torna al soggiorno</span></button>
     </div>
     <footer class="sheet-cta">
-      <a class="btn btn-gold" data-tel href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
+      <a class="btn btn-gold" data-tel href="tel:+39098296091"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
       <a class="btn btn-line" data-wa="Buongiorno, vorrei prenotare il soggiorno di Capodanno dal 31 dicembre al 2 gennaio." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg><span>WhatsApp</span></a>
-      <a class="btn btn-line" data-mail="Prenotazione soggiorno di Capodanno 31/12 - 02/01" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email</span></a>
+      <a class="btn btn-line" data-mail="Prenotazione soggiorno di Capodanno 31/12 - 02/01" href="mailto:info@hoteldellestelle.it?subject=Prenotazione%20soggiorno%20di%20Capodanno%2031/12%20-%2002/01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Email</span></a>
     </footer>
   </section>
 
@@ -1227,8 +1396,8 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
       </div>
 
       <dl class="facts">
-        <div><dt>Telefono</dt><dd><a class="inline-link" data-tel href="#"><span data-tel-text>0982 96091</span></a></dd></div>
-        <div><dt>Email</dt><dd><a class="inline-link" data-mail="Capodanno 2027" href="#"><span data-mail-text>info@hoteldellestelle.it</span></a></dd></div>
+        <div><dt>Telefono</dt><dd><a class="inline-link" data-tel href="tel:+39098296091"><span data-tel-text>0982 96091</span></a></dd></div>
+        <div><dt>Email</dt><dd><a class="inline-link" data-mail="Capodanno 2027" href="mailto:info@hoteldellestelle.it?subject=Capodanno%202027"><span data-mail-text>info@hoteldellestelle.it</span></a></dd></div>
       </dl>
 
       <h3>Come arrivare</h3>
@@ -1240,7 +1409,7 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
     </div>
     <footer class="sheet-cta">
       <a class="btn btn-gold" id="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20delle%20Stelle%20Beach%20Resort%2C%20Viale%20della%20Libert%C3%A0%2029%2C%20Sangineto%20Lido" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.2L20 4l-7.2 16.5-1.9-7.4z"/></svg><span>Mappa</span></a>
-      <a class="btn btn-line" data-tel href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
+      <a class="btn btn-line" data-tel href="tel:+39098296091"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><span>Chiama</span></a>
       <a class="btn btn-line" data-wa="Buongiorno, vorrei informazioni sul Capodanno all'Hotel delle Stelle." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg><span>WhatsApp</span></a>
     </footer>
   </section>
@@ -1254,7 +1423,8 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
     email: 'info@hoteldellestelle.it',
     facebook: 'https://www.facebook.com/share/19kFYuxb78/',
     instagram: 'https://www.instagram.com/hoteldellestelle/',
-    whatsapp: '39098296091'   // solo cifre, con il 39 davanti; vuoto = pulsanti WhatsApp nascosti
+    whatsapp: '39098296091',  // solo cifre, con il 39 davanti; vuoto = pulsanti WhatsApp nascosti
+    pagina: ''                // indirizzo completo della pagina online (per Condividi); vuoto = indirizzo attuale
   };
   const INDIRIZZO = 'Hotel delle Stelle Beach Resort, Viale della Libertà 29, 87020 Sangineto Lido (CS)';
   /* ===================================================== */
@@ -1672,6 +1842,46 @@ html.has-sheet, html.has-sheet body { overflow: hidden; }
       };
       try { navigator.clipboard.writeText(INDIRIZZO).then(ok, fallback); } catch (_) { fallback(); }
     });
+  }
+
+  // condividi: sul telefono apre il menu di condivisione del sistema, altrimenti mostra WhatsApp, Facebook e Copia link
+  const shareBtn = $('#share-btn');
+  const shareMenu = $('#share-menu');
+  if (shareBtn && shareMenu) {
+    const pageUrl = CONTATTI.pagina || location.href.split('#')[0];
+    const shareText = "Capodanno 2027 all'Hotel delle Stelle: Gran Cenone di San Silvestro con musica dal vivo e DJ set, e soggiorno di Capodanno a Sangineto Lido.";
+    $('#share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + pageUrl);
+    $('#share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl);
+    const showMenu = open => {
+      shareMenu.hidden = !open;
+      shareBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    shareBtn.addEventListener('click', async () => {
+      if (!shareMenu.hidden) { showMenu(false); return; }
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, text: shareText, url: pageUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      showMenu(true);
+    });
+    const copyLink = $('#share-copy');
+    const copyLabel = $('span', copyLink);
+    copyLink.addEventListener('click', () => {
+      const say = t => { copyLabel.textContent = t; setTimeout(() => { copyLabel.textContent = 'Copia link'; }, 2400); };
+      try { navigator.clipboard.writeText(pageUrl).then(() => say('Link copiato'), () => say('Copia non riuscita')); }
+      catch (_) { say('Copia non riuscita'); }
+    });
+    document.addEventListener('click', e => {
+      if (!shareMenu.hidden && !e.target.closest('#share-menu, #share-btn')) showMenu(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !shareMenu.hidden) { showMenu(false); shareBtn.focus(); }
+    });
+    $$('#share-menu a').forEach(el => el.addEventListener('click', () => setTimeout(() => showMenu(false), 200)));
   }
 
   route();
