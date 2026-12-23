@@ -1259,7 +1259,22 @@ body { overscroll-behavior-y: none; }
 .avail-home { margin: 0; gap: 6px; }
 .avail-home .avail-bar { width: 190px; }
 .avail-home .avail-txt { font-size: 11.5px; }
-@media (max-height: 719px) { .avail-home { display: none; } }
+@media (max-height: 719px) {
+  .avail-home { gap: 4px; }
+  .avail-home .avail-bar { width: 150px; }
+  .avail-home .avail-txt { font-size: 10.5px; letter-spacing: .16em; }
+}
+@media (max-height: 719px) {
+  .stage { padding-top: 12px; padding-bottom: 12px; gap: 8px; }
+  .hero { gap: 0; }
+  .date { margin-top: 2px; }
+  .countdown { margin-top: 4px; }
+  .menu { gap: 6px; }
+  .opt { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+  .opt-quiet { min-height: 44px; }
+  .foot { gap: 10px; }
+  .links { gap: 4px; }
+}
 @media (prefers-reduced-motion: reduce) { .a-fill { animation: none; } }
 .avail-bar { animation: avail-glow 3.8s ease-in-out 2.4s infinite; }
 .a-shine {
